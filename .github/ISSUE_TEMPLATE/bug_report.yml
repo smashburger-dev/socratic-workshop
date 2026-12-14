@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in the skill or a figure doesn't work as described.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. Please leave out personal learning notes or private source material.
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options:
+        - Codex
+        - Claude Code
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Agent version and operating system
+      placeholder: e.g. Codex CLI 0.x on macOS 26
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Installation
+        - Session start or diagnostic
+        - Skill map or levels
+        - Questions, hints or evidence rules
+        - Figures or exploded views
+        - Saved state or resume
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What did you ask?
+      description: The prompt or command that started the session or triggered the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or generated files
+      description: For figure problems, attach the HTML file or a screenshot if you can.

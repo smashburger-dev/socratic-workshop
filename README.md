@@ -27,6 +27,24 @@ Add `-g` to install for your user instead of one project.
 
 Claude Code uses `/skill-name`. Codex uses a `$skill-name` mention or its `/skills` picker. You can also ask your agent to use the skill in plain language. A one-off "explain X" gets a normal answer; the session starts when you ask to be taught.
 
+## Works in Codex
+
+Socratic Workshop is a standard agent skill with a `SKILL.md` at the repository root, plus [`agents/openai.yaml`](agents/openai.yaml), the optional Codex metadata for the display name, short description and default prompt.
+
+Install it with the [skills CLI](https://github.com/vercel-labs/skills), for this project or with `-g` for your user:
+
+```sh
+npx skills add smashburger-dev/socratic-workshop
+```
+
+In Codex, mention the skill with `$` or pick it from `/skills`:
+
+```text
+$socratic-workshop Teach me L2 regularization. Let me explain first.
+```
+
+The skill is listed on [skills.sh](https://www.skills.sh/smashburger-dev/socratic-workshop). The [Codex skills documentation](https://developers.openai.com/codex/skills/) describes how Codex finds and invokes skills.
+
 ## The learning loop
 
 ![The learning loop: explain, find a gap, request a hint, revise, apply.](media/learning-loop.jpg)
