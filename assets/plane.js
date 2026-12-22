@@ -141,7 +141,7 @@ Plane.mount = (host, cfg) => {
   const pop = Object.assign(document.createElement('div'), { className: 'td-popover', hidden: true }); pop.style.position = 'fixed'; pop.setAttribute('role', 'dialog'); document.body.append(pop);
   let anchor = null, said = ''; const shut = () => { pop.classList.remove('is-open'); pop.hidden = true; anchor = null; said = ''; };
   const explain = () => {
-    const m = anchor?._m; if (!m || !anchor.isConnected) { if (anchor) shut(); return; } const html = `<div class="td-pop-head"><h3>${m.title}</h3></div><p class="td-pop-job">${m.body || ''}</p>${m.specs ? '<dl class="td-specs">' + m.specs.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('') + '</dl>' : ''}`;
+    const m = anchor?._m; if (!m || !anchor.isConnected) { if (anchor) shut(); return; } const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), html = `<div class="td-pop-head"><h3>${esc(m.title)}</h3></div><p class="td-pop-job">${esc(m.body)}</p>${m.specs ? '<dl class="td-specs">' + m.specs.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('') + '</dl>' : ''}`;
     if (html !== said) pop.innerHTML = said = html; pop.hidden = false; const r = anchor.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight; let x = r.right + 16, y = r.top + r.height / 2 - h / 2;
     if (x + w > innerWidth - 16) x = r.left - 16 - w; if (x < 16) { x = clamp(r.left + r.width / 2 - w / 2, 16, innerWidth - 16 - w); y = r.top - 16 - h < 70 ? r.bottom + 16 : r.top - 16 - h; } pop.style.left = x + 'px'; pop.style.top = clamp(y, 76, Math.max(76, innerHeight - 68 - h)) + 'px'; requestAnimationFrame(() => pop.classList.add('is-open'));
   };

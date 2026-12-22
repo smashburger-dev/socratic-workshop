@@ -829,6 +829,8 @@ function mount(root, config) {
   const recallOffered = !!config.recall;
   const recall = { on: config.recall === 'start', revealed: new Set() };
   const masked = i => recall.on && !recall.revealed.has(i);
+  // Names and texts of a figure are data: everything that enters markup goes through here.
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const partLabel = i => masked(i) ? `Part ${i + 1}` : parts[i].name;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -863,8 +865,8 @@ function mount(root, config) {
     '<button type="button" data-view="eye">Eye level</button>' +
     '<button type="button" data-view="macro" aria-pressed="false">Macro</button>' +
     (recallOffered ? `<button type="button" data-view="recall" aria-pressed="${recall.on}">Recall</button>` : '') +
-    sections.map((c, i) => `<button type="button" data-view="section" data-cut="${i}" aria-pressed="false">${c.label || 'Section'}</button>`).join('') +
-    (config.scenes || []).map((c, i) => `<button type="button" class="td-first" data-scene="${i}">${c.label}</button>`).join('') +
+    sections.map((c, i) => `<button type="button" data-view="section" data-cut="${i}" aria-pressed="false">${esc(c.label || 'Section')}</button>`).join('') +
+    (config.scenes || []).map((c, i) => `<button type="button" class="td-first" data-scene="${i}">${esc(c.label)}</button>`).join('') +
     '<button type="button" class="td-icon" data-view="reset" aria-label="Reset view" data-tip="Reset view">' +
     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>' +
     '<span class="td-tip" role="tooltip">Reset view</span></button>' +
@@ -879,7 +881,7 @@ function mount(root, config) {
   hint.className = 'td-hint';
   hint.innerHTML = innerWidth < 420
     ? '<span>Drag to orbit</span><span>pinch to zoom</span><span>click a part</span>'
-    : '<span>Drag to orbit</span><span>scroll to descend &amp; macro zoom</span><span>M macro</span><span>click a part</span>' + (config.mechanism && !config.mechanism.cycle && !config.mechanism.slider ? `<span>hold the ${config.mechanism.handle || 'part'} or Space to move it</span>` : '');
+    : '<span>Drag to orbit</span><span>scroll to descend &amp; macro zoom</span><span>M macro</span><span>click a part</span>' + (config.mechanism && !config.mechanism.cycle && !config.mechanism.slider ? `<span>hold the ${esc(config.mechanism.handle || 'part')} or Space to move it</span>` : '');
   const list = document.createElement('ol');
   list.className = 'sr-only';
   parts.forEach((p, i) => {
@@ -2847,11 +2849,11 @@ function mount(root, config) {
   function popHtml(i) {
     const p = parts[i], hide = masked(i), small = compact.matches, had = pop.contains(document.activeElement);
     pop.innerHTML =
-      (small ? '' : `<div class="td-pop-head"><h3>${partLabel(i)}</h3><span class="td-pop-pos">${i + 1} / ${parts.length}</span><button type="button" class="td-fold" aria-label="About ${partLabel(i)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6.2 4 4 4-4"/></svg></button></div>`) +
+      (small ? '' : `<div class="td-pop-head"><h3>${esc(partLabel(i))}</h3><span class="td-pop-pos">${i + 1} / ${parts.length}</span><button type="button" class="td-fold" aria-label="About ${esc(partLabel(i))}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6.2 4 4 4-4"/></svg></button></div>`) +
       (hide
         ? '<p class="td-pop-job">What is this part for? Say it, then reveal.</p>'
-        : `<div class="td-pop-body"><p class="td-pop-job">${p.job}</p>` +
-          (p.specs?.length ? `<dl class="td-specs">${p.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${specOf(v)}</dd></div>`).join('')}</dl>` : '') + '</div>') +
+        : `<div class="td-pop-body"><p class="td-pop-job">${esc(p.job)}</p>` +
+          (p.specs?.length ? `<dl class="td-specs">${p.specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(specOf(v))}</dd></div>`).join('')}</dl>` : '') + '</div>') +
       (hide ? '<div class="td-pop-actions"><button type="button" class="td-reveal" data-reveal>Reveal</button></div>' : '');
     if (hide) pop.querySelector('[data-reveal]').addEventListener('click', () => api.reveal(i));
     pop.querySelector('.td-pop-head')?.addEventListener('click', foldCard); if (had) pop.querySelector('button')?.focus({ preventScroll: true });
@@ -3341,7 +3343,7 @@ function mount(root, config) {
     const r1 = v => Math.round(v * 10) / 10;
     keep.forEach(t => {
       const f = hex(t.fill);
-      if (t.p.name !== cur) { flush(); if (cur) svg += '</g>'; svg += `<g><title>${partLabel(parts.indexOf(t.p))}</title>`; cur = t.p.name; }
+      if (t.p.name !== cur) { flush(); if (cur) svg += '</g>'; svg += `<g><title>${esc(partLabel(parts.indexOf(t.p)))}</title>`; cur = t.p.name; }
       if (f !== curFill) { flush(); curFill = f; }
       const [a, b, c2] = t.s;
       dStr += `M${r1(a[0])} ${r1(a[1])}L${r1(b[0])} ${r1(b[1])}L${r1(c2[0])} ${r1(c2[1])}Z`;
@@ -3356,11 +3358,10 @@ function mount(root, config) {
         svg += `<circle cx="${l.ax.toFixed(1)}" cy="${l.ay.toFixed(1)}" r="1.2"/>`;
       });
       svg += '</g><g fill="#333" font-size="13">';
-      lab.labels.forEach(l => svg += `<text x="${l.tx.toFixed(1)}" y="${(l.ly + 4).toFixed(1)}" text-anchor="${l.right ? 'start' : 'end'}">${l.name.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`);
+      lab.labels.forEach(l => svg += `<text x="${l.tx.toFixed(1)}" y="${(l.ly + 4).toFixed(1)}" text-anchor="${l.right ? 'start' : 'end'}">${esc(l.name)}</text>`);
       svg += '</g>';
     }
     const title = (document.querySelector('.stage-header h1') || {}).textContent || '';
-    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     svg += `<text x="${(crop.x + 16).toFixed(1)}" y="${(crop.titleY + 20).toFixed(1)}" font-size="20" font-weight="600" fill="#181817">${esc(title)}</text>`;
     crop.lines.forEach((ln, i) => svg += `<text x="${(crop.x + 16).toFixed(1)}" y="${(crop.titleY + 24 + 20 * (i + 1)).toFixed(1)}" font-size="14" fill="#666">${esc(ln)}</text>`);
     return svg + '</svg>';
@@ -3547,7 +3548,7 @@ function mount(root, config) {
     stage.removeChild(canvas);
     const note = document.createElement('div');
     note.className = 'notice td-fallback';
-    note.innerHTML = `<p>Interactive 3D needs WebGL2, which this browser does not provide.</p><ol>${parts.map((p, i) => `<li><strong>${i + 1}. ${p.name}</strong> — ${p.job}</li>`).join('')}</ol>`;
+    note.innerHTML = `<p>Interactive 3D needs WebGL2, which this browser does not provide.</p><ol>${parts.map((p, i) => `<li><strong>${i + 1}. ${esc(p.name)}</strong>: ${esc(p.job)}</li>`).join('')}</ol>`;
     stage.append(note);
     readout();
     return api;
