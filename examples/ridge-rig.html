@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en" data-style="line">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regularization balance rig · Socratic Workshop</title>
+<style>
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
+:root{
+  color-scheme:light;
+  --work:oklch(0.968 0.003 65);
+  --surface:oklch(0.992 0.002 65);
+  --glass:oklch(0.975 0.003 65 / .84);
+  --glass-dense:oklch(0.985 0.002 65 / .93);
+  --ink-1:oklch(0.19 0.004 60);
+  --ink-2:oklch(0.34 0.004 60);
+  --ink-3:oklch(0.455 0.005 60);
+  --ink-4:oklch(0.66 0.005 60);
+  --text-rgb:24,24,23;
+  --edge:rgba(24,24,23,.14);
+  --sep-strong:rgba(24,24,23,.16);
+  --sep-soft:rgba(24,24,23,.09);
+  --hover:rgba(24,24,23,.045);
+  --press:rgba(24,24,23,.08);
+  --lit:rgba(24,24,23,.06);
+  --field:rgba(24,24,23,.035);
+  --inset:rgba(24,24,23,.03);
+  --amber-lch:0.597 0.158 53;
+  --coral-lch:0.54 0.185 32;
+  --amber:oklch(var(--amber-lch));
+  --coral:oklch(var(--coral-lch));
+  --intro-a:oklch(0.504 0.14 50);
+  --intro-b:oklch(0.50 0.175 32);
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  /* Isometric 4-tone metal palette (light theme: crisp warm-grey machined aluminum) */
+  --iso-lo-top:#e0ddd7;--iso-lo-l:#cbc7c0;--iso-lo-r:#b7b2aa;
+  --iso-mid-top:#ebe8e2;--iso-mid-l:#d3cfc8;--iso-mid-r:#beb9b1;
+  --iso-hi-top:#faf8f5;--iso-hi-l:#dfdcd6;--iso-hi-r:#c8c4bd;
+  --iso-line:rgba(24,24,23,.52);--iso-faint:rgba(24,24,23,.18);
+  --iso-halo:rgba(24,24,23,.09);--iso-spring:#5a5751;
+  --r-control:4px;--r-surface:8px;--r-bar:2px;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --font:"Geist","Geist Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --work:oklch(0.155 0.003 55);
+  --surface:oklch(0.195 0.004 55);
+  --glass:oklch(0.175 0.004 55 / .78);
+  --glass-dense:oklch(0.20 0.004 55 / .90);
+  --ink-1:oklch(0.96 0.004 60);
+  --ink-2:oklch(0.84 0.004 60);
+  --ink-3:oklch(0.72 0.005 60);
+  --ink-4:oklch(0.45 0.005 60);
+  --text-rgb:246,245,243;
+  --edge:rgba(255,255,255,.16);
+  --sep-strong:rgba(255,255,255,.18);
+  --sep-soft:rgba(255,255,255,.09);
+  --hover:rgba(255,255,255,.05);
+  --press:rgba(255,255,255,.09);
+  --lit:rgba(255,255,255,.08);
+  --field:rgba(255,255,255,.04);
+  --inset:rgba(255,255,255,.03);
+  --amber-lch:0.78 0.145 64;
+  --coral-lch:0.67 0.175 34;
+  --intro-a:var(--amber);
+  --intro-b:var(--coral);
+  /* Dark theme: obsidian milled anodized steel */
+  --iso-lo-top:#252527;--iso-lo-l:#1a1a1c;--iso-lo-r:#121214;
+  --iso-mid-top:#323235;--iso-mid-l:#232326;--iso-mid-r:#19191b;
+  --iso-hi-top:#47474b;--iso-hi-l:#333337;--iso-hi-r:#252528;
+  --iso-line:rgba(255,255,255,.28);--iso-faint:rgba(255,255,255,.10);
+  --iso-halo:rgba(0,0,0,.55);--iso-spring:#8f8d88;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --work:oklch(0.155 0.003 55);
+  --surface:oklch(0.195 0.004 55);
+  --glass:oklch(0.175 0.004 55 / .78);
+  --glass-dense:oklch(0.20 0.004 55 / .90);
+  --ink-1:oklch(0.96 0.004 60);
+  --ink-2:oklch(0.84 0.004 60);
+  --ink-3:oklch(0.72 0.005 60);
+  --ink-4:oklch(0.45 0.005 60);
+  --text-rgb:246,245,243;
+  --edge:rgba(255,255,255,.16);
+  --sep-strong:rgba(255,255,255,.18);
+  --sep-soft:rgba(255,255,255,.09);
+  --hover:rgba(255,255,255,.05);
+  --press:rgba(255,255,255,.09);
+  --lit:rgba(255,255,255,.08);
+  --field:rgba(255,255,255,.04);
+  --inset:rgba(255,255,255,.03);
+  --amber-lch:0.78 0.145 64;
+  --coral-lch:0.67 0.175 34;
+  --intro-a:var(--amber);
+  --intro-b:var(--coral);
+  --iso-lo-top:#252527;--iso-lo-l:#1a1a1c;--iso-lo-r:#121214;
+  --iso-mid-top:#323235;--iso-mid-l:#232326;--iso-mid-r:#19191b;
+  --iso-hi-top:#47474b;--iso-hi-l:#333337;--iso-hi-r:#252528;
+  --iso-line:rgba(255,255,255,.28);--iso-faint:rgba(255,255,255,.10);
+  --iso-halo:rgba(0,0,0,.55);--iso-spring:#8f8d88;
+}
+/* Optical Line B */
+:root{
+  --frost:blur(16px) saturate(1.18);
+  --specular:light-dark(oklch(1 0 0 / .92),oklch(1 0 0 / .095));
+  --lift:light-dark(oklch(.23 .01 55 / .033),oklch(.04 .01 55 / .19));
+  --catch:inset 0 1px 0 var(--specular);
+  --lens-edge:inset 0 0 0 1px var(--sep-strong),var(--catch),0 1px 1px var(--lift),0 2px 5px var(--lift);
+  --cove-key:light-dark(oklch(1 .002 65 / .79),oklch(.24 .001 65 / .27));
+  --cove-shade:light-dark(oklch(.81 .013 62 / .27),oklch(.07 0 0 / .56));
+  --etched:light-dark(oklch(.39 .01 58 / .44),oklch(.86 .008 58 / .39));
+  --ember-ink:light-dark(oklch(.496 .146 43),oklch(.807 .132 65));
+  --slider-fill:linear-gradient(90deg in oklab,rgba(var(--text-rgb),.04),rgba(var(--text-rgb),.11));
+  --select-bg:var(--lit);
+  --select-edge:var(--sep-strong);
+  --accent-tint:var(--lit);
+  --indicator:1.5px;
+  --ruler-step:10%;
+  --press-time:120ms;
+}
+@media screen{
+  body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+  body::before{
+    background:radial-gradient(ellipse 80% 98% at 29% 18% in oklab,var(--cove-key),transparent),
+      radial-gradient(ellipse 96% 87% at 68% 114% in oklab,var(--cove-shade),transparent);
+  }
+  body::after{background-image:var(--noise);opacity:.72}
+  html .theme-toggle,html .segmented,html .toggle-grid,html .choices,html .prediction-actions,html .mark-popover{
+    background-color:var(--glass-dense);box-shadow:var(--lens-edge);
+    -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);
+  }
+  html .feedback{
+    position:relative;
+    background:linear-gradient(114deg in oklab,var(--glass-dense),var(--inset));
+    box-shadow:inset var(--indicator) 0 0 var(--amber),var(--catch),inset 0 -1px 0 var(--sep-soft),0 1px 2px var(--lift);
+  }
+  .feedback::after{
+    content:"";position:absolute;top:0;right:0;bottom:0;width:7px;pointer-events:none;
+    background:linear-gradient(var(--etched) 0 0) right top/7px 1px,
+      linear-gradient(var(--etched) 0 0) right top/1px 7px,
+      linear-gradient(var(--etched) 0 0) right bottom/7px 1px,
+      linear-gradient(var(--etched) 0 0) right bottom/1px 7px;
+    background-repeat:no-repeat;
+  }
+  html .control output,html .readouts dd,.graphic text,.feedback,.prediction-result{font-variant-numeric:tabular-nums}
+  html .control output{font-size:14px;font-weight:550;letter-spacing:-.018em}
+  html .readouts dd{font-size:15px;line-height:19px;letter-spacing:-.025em}
+  html .readouts dt:not(.keep-case){font-size:11px;letter-spacing:.045em}
+  html button.primary:not(:disabled),html .playback>button.primary:not(:disabled),html .readouts dd.is-accent{color:var(--ember-ink)}
+  .precision-ring{fill:none;stroke:var(--amber);stroke-width:.9;stroke-opacity:.46;vector-effect:non-scaling-stroke;pointer-events:none}
+  html .stage-header .intro{font-variant-numeric:tabular-nums}
+  .pillar>.panel:has(>.prediction:last-child){padding-bottom:0}
+  .pillar>.panel>.prediction:last-child{box-shadow:inset 0 1px 0 var(--sep-soft)}
+  .pillar>.panel>.prediction .disclosure-inner{padding-bottom:4px}
+  .pillar>.panel>.prediction .prediction-actions{margin-bottom:12px}
+  .pillar>.panel>.prediction:not([open]) .disclosure-inner{padding-bottom:0}
+}
+/* Keep the 2 px indicator centered inside its grip even at the endpoints. */
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;
+  display:block;width:100%;height:36px;margin:0;overflow:hidden;
+  --needle:clamp(4px,var(--p),calc(100% - 4px));
+  border:none;border-radius:var(--r-control);
+  background:
+    linear-gradient(90deg,transparent calc(var(--needle) - 2px),var(--specular) 0 calc(var(--needle) + 2px),transparent 0) center/100% 1px no-repeat,
+    linear-gradient(90deg,transparent calc(var(--needle) - 1px),var(--amber) 0 calc(var(--needle) + 1px),transparent 0),
+    linear-gradient(90deg,transparent calc(var(--needle) - 3px),var(--edge) 0,var(--specular) var(--needle),var(--edge) calc(var(--needle) + 3px),transparent 0) center/100% 22px no-repeat,
+    linear-gradient(to right,var(--sep-strong) 1px,transparent 1px) left bottom/var(--ruler-step) 6px repeat-x,
+    var(--slider-fill) left center/var(--needle) 100% no-repeat,
+    var(--noise),var(--field);
+  box-shadow:var(--lens-edge);cursor:ew-resize;
+  transition:box-shadow var(--press-time) ease;
+}
+@media(prefers-reduced-motion:no-preference){
+  .prediction-result:not(:empty),[data-gate="open"] [data-outcome]{
+    animation:reveal-reading 200ms var(--ease-out);
+  }
+  .segmented button,.prediction-actions button,.theme-toggle{transition:color var(--press-time) ease,background-color var(--press-time) ease}
+}
+@media(prefers-reduced-motion:reduce){input[type="range"]{transition:none}}
+@keyframes reveal-reading{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+html .prediction-result:not(:empty){
+  color:var(--ink-1);font-weight:500;line-height:20px;padding:10px 12px;
+  background:var(--select-bg);
+  box-shadow:inset var(--indicator) 0 0 var(--amber);
+}
+input[type="range"]::-webkit-slider-runnable-track{height:36px;background:transparent;border:none}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:36px;border:none;background:transparent}
+input[type="range"]::-moz-range-track,input[type="range"]::-moz-range-progress{height:100%;background:transparent;border:none}
+input[type="range"]::-moz-range-thumb{width:2px;height:36px;border:none;background:transparent}
+input[type="range"]:is(:active,:focus-visible){box-shadow:var(--lens-edge),0 0 0 3px var(--lit)}
+@media(pointer:coarse){
+  input[type="range"],input[type="range"]::-webkit-slider-runnable-track{height:44px}
+  html :is(.segmented,.toggle-grid,.prediction-actions) button,html .prediction label{min-height:44px}
+}
+@media(hover:hover) and (pointer:fine){
+  input[type="range"]:hover:not(:active){box-shadow:var(--lens-edge),inset 0 0 0 1px var(--edge)}
+  html :is(.theme-toggle,.segmented button,.prediction-actions button,.playback button):not(:disabled):active{
+    background-color:var(--press);
+  }
+}
+
+/* End Optical Line B */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;height:100svh;
+  display:grid;grid-template-columns:minmax(0,1fr) 392px;grid-template-rows:auto minmax(0,1fr);
+  background:var(--work);color:var(--ink-2);
+  font:15px/20px var(--font);-webkit-font-smoothing:antialiased;isolation:isolate;
+}
+.stage-header{grid-column:1;grid-row:1;position:relative;padding:24px 148px 0 32px}
+.stage-header h1{font-size:28px;line-height:32px;font-weight:600;letter-spacing:-.025em;color:var(--ink-1);margin:0}
+.stage-header .intro{
+  margin:4px 0 0;width:fit-content;max-width:65ch;font:500 14px/20px var(--font);
+  background:linear-gradient(90deg in oklab,var(--intro-a),var(--intro-b));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.theme-toggle{
+  position:absolute;top:24px;right:32px;display:inline-flex;align-items:center;gap:8px;
+  height:36px;padding:0 12px;border:none;border-radius:var(--r-control);
+  background:none;box-shadow:inset 0 0 0 1px var(--sep-strong);
+  color:var(--ink-2);font:500 13px/16px var(--font);cursor:pointer;
+}
+.theme-toggle svg{width:16px;height:16px}
+@media(hover:hover) and (pointer:fine){.theme-toggle:hover{background:var(--hover);color:var(--ink-1)}}
+
+.figure-area{grid-column:1;grid-row:2;display:grid;grid-template-rows:minmax(0,1fr);padding:12px 24px 68px 24px;min-height:0}
+.rig-card{
+  position:relative;width:100%;height:100%;
+  box-shadow:inset 0 0 0 1px var(--sep-soft);border-radius:var(--r-control);
+  background:radial-gradient(ellipse 68% 58% at 50% 54%,color-mix(in oklab,var(--surface) 72%,transparent),transparent 78%);
+  overflow:hidden;
+}
+.rig-corner{
+  position:absolute;font:500 11px/16px var(--mono);letter-spacing:.04em;text-transform:uppercase;
+  color:var(--ink-3);pointer-events:none;
+}
+.rig-tl{top:14px;left:18px}
+.rig-tr{top:14px;right:18px;color:var(--ink-2)}
+.rig-bl{bottom:14px;left:18px;text-transform:none;letter-spacing:0}
+.rig-br{bottom:14px;right:18px;color:var(--amber);font-variant-numeric:tabular-nums}
+#rig-svg{width:100%;height:100%;display:block}
+#rig-svg .part-hit{cursor:pointer}
+#rig-svg .part-hit:hover{filter:brightness(1.18)}
+
+.pillar{
+  grid-column:2;grid-row:1/3;width:392px;height:100svh;overflow-y:auto;
+  display:flex;flex-direction:column;background:var(--glass);
+  -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);
+  box-shadow:inset 1px 0 0 var(--edge),var(--catch),-2px 0 6px var(--lift);padding-left:1px;
+}
+.pillar>.panel{padding:20px 24px}
+.pillar>.panel+.panel{box-shadow:inset 0 1px 0 var(--sep-strong)}
+.panel>h2{font:600 15px/20px var(--font);color:var(--ink-1);margin:0 0 14px}
+.control{margin-bottom:20px}.control:last-child{margin-bottom:0}
+.control>label{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3);margin-bottom:8px}
+.control output{font:500 13px/16px var(--mono);color:var(--ink-1);font-variant-numeric:tabular-nums}
+.feedback{padding:12px 14px}
+.feedback h3{font:600 14px/20px var(--font);color:var(--ink-1);margin:0 0 4px}
+.feedback p{margin:0;font:400 13px/18px var(--font);color:var(--ink-2)}
+.spec-list{display:grid;gap:0;margin:0 -24px}
+.spec-row{display:flex;justify-content:space-between;align-items:center;height:36px;padding:0 24px;box-shadow:inset 0 1px 0 var(--sep-soft);font:400 12px/16px var(--mono)}
+.spec-row span:first-child{color:var(--ink-3)}
+.spec-row span:last-child{color:var(--ink-1);font-variant-numeric:tabular-nums}
+
+.playback{
+  position:fixed;left:0;right:392px;bottom:0;z-index:10;height:56px;padding:1px 0 0 0;
+  display:flex;align-items:stretch;background:var(--glass);
+  -webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);
+  box-shadow:inset 0 1px 0 var(--edge),inset 0 2px 0 var(--specular),0 -2px 6px var(--lift);
+}
+.playback>button{
+  flex:1 1 0;min-width:max-content;max-width:160px;padding:0 20px;border:none;border-radius:0;background:none;
+  color:var(--ink-2);font:500 13px/16px var(--font);cursor:pointer;
+}
+.playback>button+button{box-shadow:inset 1px 0 0 var(--sep-strong)}
+.playback>button.primary{color:var(--amber);font-weight:600}
+@media(hover:hover) and (pointer:fine){.playback>button:hover{background:linear-gradient(to bottom,var(--lit),transparent);color:var(--ink-1)}}
+.readouts{margin-left:auto;display:flex;align-items:stretch;box-shadow:inset 1px 0 0 var(--sep-strong)}
+.readouts dl{margin:0;min-width:96px;padding:0 14px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.readouts dl+dl{box-shadow:inset 1px 0 0 var(--sep-soft)}
+.readouts dt{font:400 10px/14px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3)}
+.readouts dd{margin:2px 0 0;font:500 14px/18px var(--mono);color:var(--ink-1);font-variant-numeric:tabular-nums}
+.readouts dd.is-accent{color:var(--amber)}
+
+.mark-popover{
+  position:fixed;z-index:30;width:252px;padding:0;overflow:hidden;
+  background:var(--glass-dense);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);
+  box-shadow:inset 0 0 0 1px var(--edge);border-radius:var(--r-surface);
+  opacity:0;transform:translateX(-4px) scale(.96);transition:opacity 140ms var(--ease-out),transform 160ms var(--ease-out);
+}
+.mark-popover.is-open{opacity:1;transform:none}
+.mark-popover h3{margin:0;padding:10px 14px;font:600 13px/18px var(--font);color:var(--ink-1);box-shadow:inset 0 -1px 0 var(--sep-soft)}
+.mark-popover p{margin:0;padding:10px 14px;font:400 12px/17px var(--font);color:var(--ink-2)}
+.mark-popover .mark-value{padding:8px 14px;font:500 12px/16px var(--mono);color:var(--ink-1);background:var(--inset);box-shadow:inset 0 1px 0 var(--sep-soft)}
+
+@media(max-width:900px){
+  body{height:auto;min-height:100svh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 360px auto}
+  .stage-header{padding:16px 116px 8px 16px}
+  .figure-area{padding:8px 16px 16px}
+  .pillar{grid-column:1;grid-row:3;width:auto;height:auto;padding-left:0;padding-bottom:56px;box-shadow:inset 0 1px 0 var(--edge)}
+  .playback{right:0}
+}
+@media(max-width:600px){.theme-toggle{width:36px;padding:0;justify-content:center}.theme-toggle #theme-label{display:none}.stage-header{padding-right:64px}}
+html.is-cinema body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden}
+html.is-cinema .stage-header,html.is-cinema .pillar,html.is-cinema .playback,html.is-cinema .rig-corner{display:none!important}
+html.is-cinema .figure-area{grid-column:1;grid-row:1;padding:0}
+html.is-cinema .rig-card{box-shadow:none;border-radius:0;background:radial-gradient(ellipse 68% 58% at 50% 52%,color-mix(in oklab,var(--surface) 78%,transparent),var(--work) 82%)}
+/* Panel grid */
+/* The same UI as the 3D figures. One line weight: 1 px, strong between surfaces, soft between cells. One row: 48 px. One left
+   edge: 16 px. A slider is a cell with name and value inside, what is chosen carries its line below, notes stand behind the i,
+   numbers are one row without lines, the bar holds nothing but actions. Identical in every copy. */
+.pillar{box-shadow:inset 1px 0 0 var(--sep-strong)!important}
+.pillar>.panel{padding:0!important}.pillar>.panel+.panel{box-shadow:inset 0 1px 0 var(--sep-strong)}
+.pillar>.panel>*{margin-left:16px;margin-right:16px}.pillar>.panel>:has(>.control){margin:0}
+.pillar .panel>h2,.pillar .panel-title{display:flex;align-items:center;min-height:48px;margin:0;padding:0 16px;font:600 15px/20px var(--font);letter-spacing:-.01em}
+.pillar .control{position:relative;height:48px;margin:0!important;box-shadow:inset 0 1px 0 var(--sep-soft)}
+.pillar .control>label{position:absolute;inset:0;z-index:1;display:flex;margin:0;padding:0 16px;align-items:center;pointer-events:none;color:var(--ink-2);font:500 13px/16px var(--font);letter-spacing:0}
+html .pillar .control output{font:500 12px/16px var(--mono);letter-spacing:0;color:var(--ink-1)}
+@property --duck{syntax:'<percentage>';inherits:false;initial-value:100%}
+.pillar .control>input[type="range"].is-under{--duck:22%}
+.pillar .control>input[type="range"]{--duck:100%;transition:--duck 120ms var(--ease-out);position:absolute;inset:1px 0 0;width:100%;height:calc(100% - 1px);margin:0;border:0;border-radius:0;box-shadow:none!important;
+  background:linear-gradient(to right,transparent calc(var(--p) - 1px),var(--amber) 0 calc(var(--p) + 1px),transparent 0) left bottom/100% var(--duck) no-repeat,linear-gradient(90deg in oklab,rgba(var(--text-rgb),.02),rgba(var(--text-rgb),.13)) left center/var(--p) 100% no-repeat}
+.pillar .control>input[type="range"]:focus-visible{outline-offset:-2px}
+.pillar .control>input[type="range"]::-webkit-slider-runnable-track,.pillar .control>input[type="range"]::-webkit-slider-thumb{height:47px}
+.pillar .control:has(.segmented,.toggle-grid){display:grid;grid-template-columns:repeat(4,1fr)}.pillar .control:has(.segmented,.toggle-grid)>label{position:static}.pillar .control:has(.toggle-grid)>label{grid-column:span 2}
+.pillar .control>:is(.segmented,.toggle-grid){display:contents}
+.pillar :is(.segmented,.toggle-grid) button,.pillar .panel>button,.pillar .actions button,.pillar .choices .choice{height:47px;min-height:47px;margin:1px 0 0;padding:0 8px;border:0;border-radius:0;background:none;box-shadow:inset 1px 0 0 var(--sep-soft);font:500 13px/16px var(--font);white-space:nowrap}
+.pillar :is(.segmented,.toggle-grid) button:is([aria-checked="true"],[aria-pressed="true"]){background:var(--lit);box-shadow:inset 1px 0 0 var(--sep-soft),inset 0 -1.5px 0 var(--amber)}
+.pillar .panel>button{display:grid;place-items:center;width:100%;margin:0!important;height:48px;box-shadow:inset 0 1px 0 var(--sep-soft)}
+.pillar .panel>.actions{display:flex;width:100%;margin:0;border-radius:0;box-shadow:inset 0 1px 0 var(--sep-soft)}.pillar .actions button{flex:1 1 0;display:grid;place-items:center}.pillar .actions button:first-child{box-shadow:none}
+.pillar .panel>fieldset{margin:0}.pillar .panel>fieldset>legend{padding:0 16px;margin:0 0 12px;font:400 13px/20px var(--font);color:var(--ink-2)}
+.pillar :is(button,summary):focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.pillar .choices{display:grid;grid-template-columns:1fr 1fr;margin:0;border:0;border-radius:0;background:none;box-shadow:inset 0 1px 0 var(--sep-soft)}.pillar .choices .choice{display:flex;align-items:center;justify-content:center;gap:10px}.pillar .choices .choice:first-child{box-shadow:none}
+.pillar .choices .choice:has(:checked){background:var(--lit);box-shadow:inset 1px 0 0 var(--sep-soft),inset 0 -1.5px 0 var(--amber)}
+.pillar .feedback{margin:0!important;padding:14px 16px;border:0;border-radius:0;background:none!important;box-shadow:none!important}.pillar .feedback::before,.pillar .feedback::after{display:none!important}
+.pillar .feedback :is(h2,h3){font:600 13px/20px var(--font);margin:0 0 2px;letter-spacing:0}.pillar .feedback p{font:400 13px/20px var(--font);letter-spacing:0}
+.pillar .control+:not(.control,.disclosure,.feedback){margin-top:16px}.pillar>.panel>:last-child:is(div,dl,ul):not(.control,.feedback,.actions,:has(>.control)){margin-bottom:16px}
+.pillar .disclosure,.pillar .panel>.disclosure{margin:0!important;box-shadow:inset 0 1px 0 var(--sep-soft)!important}
+.pillar .disclosure summary{padding:0 16px;font:500 13px/16px var(--font)}.pillar .disclosure-inner{padding:0 16px}
+.model-notes{position:absolute;top:0;right:0;z-index:12;width:100%;pointer-events:none}.model-notes>*{pointer-events:auto}
+.model-notes summary{list-style:none;width:48px;height:48px;margin-left:auto;display:grid;place-items:center;color:var(--ink-3);cursor:pointer}.model-notes summary::-webkit-details-marker{display:none}
+.model-notes summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}.model-notes[open] summary{color:var(--ink-1)}.model-notes summary:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.model-notes>div{margin:0 8px;padding:12px 16px;border-radius:var(--r-surface);background:var(--surface);box-shadow:inset 0 0 0 1px var(--edge),0 8px 24px var(--lift);font:400 13px/20px var(--font);color:var(--ink-2)}
+.model-notes p{margin:0}.model-notes p+p{margin-top:8px}
+html .playback{height:52px;background:var(--glass);box-shadow:inset 0 1px 0 var(--sep-strong)!important}
+html .playback>button{flex:1 1 0;max-width:none;padding:0 12px;font:500 13px/16px var(--font);letter-spacing:0;box-shadow:none}html .playback>button+button{box-shadow:inset 1px 0 0 var(--sep-soft)}html .playback>button.primary{font-weight:600}
+html .playback>.readouts{box-shadow:inset 1px 0 0 var(--sep-soft)}html .readouts dl+dl{box-shadow:none}
+html .readouts dl{align-items:flex-start;text-align:left;min-width:84px;padding:0 16px}html .readouts dt,html .readouts dt:not(.keep-case){font:400 11px/16px var(--font);letter-spacing:0;text-transform:none;color:var(--ink-3);margin:0;white-space:nowrap}
+html .readouts dd,html .readouts dd.is-accent{font:500 13px/20px var(--mono);letter-spacing:0;color:var(--ink-1)}
+.chart-label{font:500 12px/16px var(--font);letter-spacing:0;text-transform:none}
+@media(max-width:900px){
+  html body{padding-bottom:48px;align-content:start}html body:not(:has(.playback>button)){padding-bottom:0}
+  html .stage-header{position:relative;padding:10px 68px 12px 16px;box-shadow:inset 0 -1px 0 var(--sep-strong)}
+  html .stage-header h1{font-size:20px;line-height:24px}html .stage-header .intro{font-size:13px;line-height:18px;margin-top:2px}
+  html .stage-header .theme-toggle{position:absolute;inset:0 0 1px auto;width:52px;height:auto;min-height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:0;background:none;box-shadow:inset 1px 0 0 var(--sep-strong)}html .theme-toggle #theme-label{display:none}
+  html .figure-area{padding:16px 16px 0;gap:12px}html .pillar{position:relative;padding:0;box-shadow:inset 0 1px 0 var(--sep-strong)!important;background:var(--surface)}
+  html .playback{right:0;height:48px;background:var(--surface)}html .playback:not(:has(>button)){display:none}
+  html .figure-area>.readouts{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:4px -16px 0;padding:6px 0;box-shadow:inset 0 1px 0 var(--sep-strong)}html .figure-area>.readouts dl{min-width:0;padding:0 0 0 16px}
+  html .figure-area>.bar-note{margin:0;padding:0 0 4px;font:400 13px/18px var(--font);color:var(--ink-3)}
+}
+/* End Panel grid */
+.spec-list{margin:0 16px 16px!important}.spec-list>*{padding-left:0!important;padding-right:0!important}.rig-corner[hidden]{display:none}.rig-bl{left:16px;right:16px;text-align:center;font:400 12px/16px var(--font);letter-spacing:0}
+@media(max-width:900px){html body{grid-template-rows:auto auto auto}html .rig-card{height:auto}html #rig-svg{height:auto;aspect-ratio:1.42;margin-bottom:28px}}
+</style>
+</head>
+<body>
+<header class="stage-header">
+  <div>
+    <h1>Regularization balance rig</h1>
+    <p class="intro">Six steel carriages held by Hooke springs show why L2 pulls large weights harder.</p>
+  </div>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Switch color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="theme-label">Dark</span></button>
+</header>
+
+<main class="figure-area">
+  <div class="rig-card">
+    <span class="rig-corner rig-bl">Click a part to learn what it does</span>
+    <span class="rig-corner rig-br" id="rig-readout" hidden>k = 0.25 · val 0.048</span>
+    <svg id="rig-svg" viewBox="0 0 900 540" role="img" aria-label="Isometric test rig with six sliding weight carriages restrained by helical coil springs and a dial gauge"></svg>
+  </div>
+</main>
+
+<aside class="pillar">
+  <section class="panel">
+    <h2>Spring stiffness λ</h2>
+    <div class="control">
+      <label for="rig-slider">Tension wheel λ <output id="rig-lam-out">0.25</output></label>
+      <input id="rig-slider" type="range" min="0" max="1" step="0.005" value="0.25">
+    </div>
+    <div class="feedback">
+      <h3>Hooke's law matches L2</h3>
+      <p>A spring stores energy ½ k w² and pulls back with force −k w. Large deflections resist harder than small ones.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Carriage positions</h2>
+    <div class="spec-list" id="spec-list"></div>
+  </section>
+</aside>
+
+<div class="playback">
+  <button type="button" class="primary" id="btn-tour">Cycle load</button>
+  <button type="button" id="btn-free">Zero λ</button>
+  <button type="button" id="btn-reset">Reset</button>
+  <div class="readouts">
+    <dl><dt>Stiffness λ</dt><dd id="r-k" class="is-accent">0.25</dd></dl>
+    <dl><dt>Spring E</dt><dd id="r-energy">0.00</dd></dl>
+    <dl><dt>Val MSE</dt><dd id="r-mse">0.048</dd></dl>
+  </div>
+</div>
+
+<script>
+if (/[?&]cinema=1\b/.test(location.search)) document.documentElement.classList.add('is-cinema');
+// Exact isometric projector (azimuth 45 deg, elevation 30 deg).
+const OX = 420, OY = 315, SC = 1.68;
+const CA = Math.cos(Math.PI / 4), SA = Math.sin(Math.PI / 4);
+const CE = Math.cos(Math.PI / 6), SE = Math.sin(Math.PI / 6);
+function iso(x, y, z) {
+  const rx = x * CA - y * SA;
+  const ry = x * SA + y * CA;
+  return [OX + rx * SC, OY + (ry * SE - z * CE) * SC];
+}
+const pts = list => list.map(([x, y, z]) => iso(x, y, z).map(v => v.toFixed(1)).join(',')).join(' ');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs = {}, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function box(parent, x, y, z, w, d, h, tier = 'mid', stroke = 'var(--iso-line)', sw = 0.85) {
+  const g = el('g', {}, parent);
+  const top = `var(--iso-${tier}-top)`, lf = `var(--iso-${tier}-l)`, rt = `var(--iso-${tier}-r)`;
+  el('polygon', { points: pts([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]]), fill: lf, stroke, 'stroke-width': sw, 'stroke-linejoin': 'round' }, g);
+  el('polygon', { points: pts([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]]), fill: rt, stroke, 'stroke-width': sw, 'stroke-linejoin': 'round' }, g);
+  el('polygon', { points: pts([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]]), fill: top, stroke, 'stroke-width': sw, 'stroke-linejoin': 'round' }, g);
+  return g;
+}
+
+const W_OLS = [0.62, -0.45, 0.92, 1.38, -1.72, 2.05];
+const Y_RAILS = [-95, -57, -19, 19, 57, 95];
+const weightAt = (w0, k) => w0 / (1 + k * 4.2);
+const valMse = k => {
+  // Smooth physical U-curve peaking around k = 0.34.
+  const d = (k - 0.34);
+  return 0.038 + 0.19 * d * d + (k < 0.34 ? 0.12 * d * d : 0.04 * d);
+};
+
+const svg = document.getElementById('rig-svg');
+const gBase = el('g', {}, svg);
+const gRails = el('g', {}, svg);
+const gCarriages = el('g', {}, svg);
+const gGauge = el('g', {}, svg);
+
+// Ground halo shadow under base plate.
+el('polygon', { points: pts([[-156, -138, -14], [186, -138, -14], [186, 138, -14], [-156, 138, -14]]), fill: 'var(--iso-halo)', filter: 'blur(8px)' }, gBase);
+
+// Rubber feet.
+for (const [fx, fy] of [[-128, -110], [156, -110], [-128, 110], [156, 110]]) {
+  box(gBase, fx - 12, fy - 12, -16, 24, 24, 12, 'lo');
+}
+
+// Heavy machined base plate + chamfered top inset + corner hex bolts.
+box(gBase, -146, -128, -4, 322, 256, 18, 'lo');
+box(gBase, -138, -120, 14, 306, 240, 4, 'mid');
+el('polygon', { points: pts([[-128, -110, 18.2], [158, -110, 18.2], [158, 110, 18.2], [-128, 110, 18.2]]), fill: 'none', stroke: 'var(--iso-faint)', 'stroke-width': 0.9 }, gBase);
+for (const [bx, by] of [[-132, -114], [162, -114], [-132, 114], [162, 114]]) {
+  const [px, py] = iso(bx, by, 18.2);
+  el('circle', { cx: px, cy: py, r: 3.1, fill: 'var(--iso-hi-top)', stroke: 'var(--iso-line)', 'stroke-width': 0.7 }, gBase);
+  el('circle', { cx: px, cy: py, r: 1.1, fill: 'var(--iso-line)' }, gBase);
+}
+
+// Engraved ruler strip along front edge (+y side).
+for (let x = -110; x <= 110; x += 10) {
+  const maj = x % 50 === 0;
+  const p1 = iso(x, 112, 18.2), p2 = iso(x, 112 + (maj ? 8 : 4.5), 18.2);
+  el('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: maj ? 'var(--ink-2)' : 'var(--iso-line)', 'stroke-width': maj ? 1.1 : 0.7 }, gBase);
+}
+
+// Center zero-bar anchor wall (x = 0).
+box(gRails, -7, -114, 18, 14, 228, 30, 'mid');
+// Lit Ember zero datum strip across anchor bar.
+el('line', {
+  x1: iso(0, -114, 48.3)[0], y1: iso(0, -114, 48.3)[1],
+  x2: iso(0, 114, 48.3)[0], y2: iso(0, 114, 48.3)[1],
+  stroke: 'var(--amber)', 'stroke-width': 2.2,
+}, gRails);
+
+// Rail end blocks (back left x = -126, front right x = 114).
+box(gRails, -126, -114, 18, 12, 228, 22, 'mid');
+box(gRails, 114, -114, 18, 12, 228, 22, 'mid');
+
+// Tension bar + knurled wheel on left (x = -126).
+const wheelGroup = el('g', { class: 'part-hit' }, gRails);
+const wheelAnchor = iso(-144, 0, 32);
+el('line', { x1: iso(-126, 0, 32)[0], y1: iso(-126, 0, 32)[1], x2: wheelAnchor[0], y2: wheelAnchor[1], stroke: 'var(--iso-hi-top)', 'stroke-width': 5 }, wheelGroup);
+const wheelDisk = el('ellipse', { cx: wheelAnchor[0], cy: wheelAnchor[1], rx: 14, ry: 22, fill: 'var(--iso-hi-top)', stroke: 'var(--iso-line)', 'stroke-width': 1.1 }, wheelGroup);
+const wheelRim = el('ellipse', { cx: wheelAnchor[0], cy: wheelAnchor[1], rx: 11, ry: 17.5, fill: 'none', stroke: 'var(--amber)', 'stroke-width': 1.4, 'stroke-dasharray': '3 3' }, wheelGroup);
+const wheelHub = el('circle', { cx: wheelAnchor[0], cy: wheelAnchor[1], r: 4.5, fill: 'var(--amber)' }, wheelGroup);
+wheelGroup.addEventListener('click', e => { e.stopPropagation(); openPop(wheelGroup, 'λ tension wheel', 'Increasing stiffness raises spring force proportionally to displacement w, pulling large weights inward faster.', () => `k = ${kSpring.value.toFixed(2)}`); });
+
+// Dynamic coil spring & carriage assemblies on 6 rails.
+const railUnits = Y_RAILS.map((ry, i) => {
+  const unitG = el('g', {}, gCarriages);
+  // Back steel rail rod.
+  el('line', { x1: iso(-114, ry, 29)[0], y1: iso(-114, ry, 29)[1], x2: iso(114, ry, 29)[0], y2: iso(114, ry, 29)[1], stroke: 'var(--iso-hi-l)', 'stroke-width': 4.4, 'stroke-linecap': 'round' }, gRails);
+  el('line', { x1: iso(-114, ry, 30.2)[0], y1: iso(-114, ry, 30.2)[1], x2: iso(114, ry, 30.2)[0], y2: iso(114, ry, 30.2)[1], stroke: 'var(--iso-hi-top)', 'stroke-width': 1.2, 'stroke-linecap': 'round' }, gRails);
+
+  const springBack = el('path', { fill: 'none', stroke: 'var(--iso-spring)', 'stroke-width': 1.5, 'stroke-linecap': 'round' }, unitG);
+  const carriage = el('g', { class: 'part-hit' }, unitG);
+  const springFront = el('path', { fill: 'none', stroke: 'var(--amber)', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'pointer-events': 'none' }, unitG);
+  const pullRod = el('line', { stroke: 'var(--iso-line)', 'stroke-width': 1.3 }, unitG);
+  const targetPin = el('circle', { r: 2.8, fill: 'none', stroke: 'var(--coral)', 'stroke-width': 1.4 }, unitG);
+
+  // Ghost marker at unregularized OLS position (w0).
+  const olsX = W_OLS[i] * 48;
+  const [gx, gy] = iso(olsX, ry, 29);
+  el('line', { x1: gx, y1: gy - 10, x2: gx, y2: gy + 10, stroke: 'var(--iso-faint)', 'stroke-width': 1.2, 'stroke-dasharray': '2 2' }, unitG);
+
+  carriage.addEventListener('click', e => {
+    e.stopPropagation();
+    openPop(carriage, `Carriage w${i + 1}`, 'Machined sliding block pulled toward the dashed OLS marker by data fit and back toward zero by its L2 coil spring.', () => `w${i + 1} = ${weightAt(W_OLS[i], kSpring.value).toFixed(2)} (OLS ${W_OLS[i].toFixed(2)})`);
+  });
+  return { ry, w0: W_OLS[i], unitG, springBack, springFront, carriage, pullRod, targetPin };
+});
+
+// Dial gauge stand on right (x = 148, y = 0).
+box(gGauge, 134, -22, 18, 28, 44, 58, 'mid');
+const gaugeGroup = el('g', { class: 'part-hit' }, gGauge);
+const gCenter = iso(148, 0, 92);
+el('circle', { cx: gCenter[0], cy: gCenter[1], r: 34, fill: 'var(--iso-hi-top)', stroke: 'var(--iso-line)', 'stroke-width': 1.3 }, gaugeGroup);
+el('circle', { cx: gCenter[0], cy: gCenter[1], r: 29, fill: 'var(--surface)', stroke: 'var(--iso-faint)', 'stroke-width': 1 }, gaugeGroup);
+for (let t = 0; t <= 12; t++) {
+  const a = (-140 + t * (280 / 12)) * Math.PI / 180;
+  const r1 = t % 3 === 0 ? 21 : 24, r2 = 27;
+  el('line', {
+    x1: gCenter[0] + Math.sin(a) * r1, y1: gCenter[1] - Math.cos(a) * r1,
+    x2: gCenter[0] + Math.sin(a) * r2, y2: gCenter[1] - Math.cos(a) * r2,
+    stroke: t === 3 ? 'var(--amber)' : 'var(--ink-3)', 'stroke-width': t % 3 === 0 ? 1.6 : 0.9,
+  }, gaugeGroup);
+}
+const gaugeNeedle = el('line', { x1: gCenter[0], y1: gCenter[1], x2: gCenter[0], y2: gCenter[1] - 22, stroke: 'var(--amber)', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, gaugeGroup);
+el('circle', { cx: gCenter[0], cy: gCenter[1], r: 3.4, fill: 'var(--ink-1)' }, gaugeGroup);
+gaugeGroup.addEventListener('click', e => { e.stopPropagation(); openPop(gaugeGroup, 'Validation dial gauge', 'Reads held-out validation MSE live as spring tension balances overfitting against underfitting.', () => `Val MSE = ${valMse(kSpring.value).toFixed(3)}`); });
+
+// Build right-pillar carriage readout rows.
+const specList = document.getElementById('spec-list');
+const specVals = W_OLS.map((_, i) => {
+  const r = document.createElement('div');
+  r.className = 'spec-row';
+  r.innerHTML = `<span>w${i + 1} · OLS ${W_OLS[i].toFixed(2)}</span><span>0.00</span>`;
+  specList.appendChild(r);
+  return r.querySelector('span:last-child');
+});
+
+// Popover.
+const pop = document.createElement('div');
+pop.className = 'mark-popover';
+pop.hidden = true;
+document.body.appendChild(pop);
+let popValFn = null;
+function openPop(anchor, title, body, valFn) {
+  popValFn = valFn;
+  pop.innerHTML = `<h3>${title}</h3><p>${body}</p><p class="mark-value">${valFn()}</p>`;
+  pop.hidden = false;
+  const r = anchor.getBoundingClientRect();
+  pop.style.left = Math.max(12, Math.min(r.right + 14, innerWidth - 384 - 252)) + 'px';
+  pop.style.top = Math.max(12, Math.min(r.top - 10, innerHeight - 190)) + 'px';
+  requestAnimationFrame(() => pop.classList.add('is-open'));
+}
+document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target)) { pop.classList.remove('is-open'); setTimeout(() => { pop.hidden = true; }, 120); } });
+
+// Spring state & render.
+const rm = matchMedia('(prefers-reduced-motion: reduce)');
+const kSpring = {
+  value: 0.25, target: 0.25, vel: 0,
+  setTarget(v) { this.target = v; if (rm.matches) { this.value = v; this.vel = 0; } },
+  snap(v) { this.value = this.target = v; this.vel = 0; },
+  step(dt) {
+    if (rm.matches) { this.value = this.target; this.vel = 0; return false; }
+    const h = Math.min(dt, 1 / 30);
+    for (let i = 0; i < 2; i++) {
+      this.vel += (220 * (this.target - this.value) - 26 * this.vel) * (h / 2);
+      this.value += this.vel * (h / 2);
+    }
+    if (Math.abs(this.target - this.value) < 0.0004 && Math.abs(this.vel) < 0.0004) { this.value = this.target; this.vel = 0; return false; }
+    return true;
+  }
+};
+
+function drawCoil(pathBack, pathFront, x0, x1, y, z, turns = 7) {
+  let dB = '', dF = '';
+  const segs = turns * 12;
+  const span = Math.abs(x1 - x0);
+  if (span < 4) { pathBack.setAttribute('d', ''); pathFront.setAttribute('d', ''); return; }
+  const rad = Math.min(7.0, 2.2 + span * 0.14);
+  for (let i = 0; i <= segs; i++) {
+    const t = i / segs;
+    const x = x0 + (x1 - x0) * t;
+    const ang = t * turns * Math.PI * 2;
+    const cy = y + Math.cos(ang) * rad;
+    const cz = z + Math.sin(ang) * rad;
+    const [px, py] = iso(x, cy, cz);
+    const front = Math.sin(ang) >= 0;
+    const cmd = `${px.toFixed(1)},${py.toFixed(1)}`;
+    if (front) dF += (dF && Math.sin((i - 1) / segs * turns * Math.PI * 2) >= 0 ? 'L' : 'M') + cmd;
+    else dB += (dB && Math.sin((i - 1) / segs * turns * Math.PI * 2) < 0 ? 'L' : 'M') + cmd;
+  }
+  pathBack.setAttribute('d', dB);
+  pathFront.setAttribute('d', dF);
+}
+
+function renderRig(k) {
+  let energy = 0;
+  railUnits.forEach((u, i) => {
+    const w = weightAt(u.w0, k);
+    energy += 0.5 * k * w * w;
+    const cx = w * 48;
+    const xStart = cx >= 0 ? 7 : -7;
+    const xEnd = cx >= 0 ? Math.max(8, cx - 10) : Math.min(-8, cx + 10);
+    drawCoil(u.springBack, u.springFront, xStart, xEnd, u.ry, 29, 7);
+
+    u.carriage.replaceChildren();
+    box(u.carriage, cx - 10, u.ry - 11, 20, 20, 22, 19, Math.abs(w) > 0.7 ? 'hi' : 'mid');
+    // Subtle Ember indicator notch on top of carriage.
+    const topL = iso(cx - 5, u.ry - 4, 39.4), topR = iso(cx + 5, u.ry - 4, 39.4);
+    el('line', { x1: topL[0], y1: topL[1], x2: topR[0], y2: topR[1], stroke: 'var(--amber)', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, u.carriage);
+
+    const olsX = u.w0 * 48;
+    const [pA, pB] = [iso(cx, u.ry, 30), iso(olsX, u.ry, 30)];
+    u.pullRod.setAttribute('x1', pA[0]); u.pullRod.setAttribute('y1', pA[1]);
+    u.pullRod.setAttribute('x2', pB[0]); u.pullRod.setAttribute('y2', pB[1]);
+    u.targetPin.setAttribute('cx', pB[0]); u.targetPin.setAttribute('cy', pB[1]);
+
+    specVals[i].textContent = `${w >= 0 ? '+' : '−'}${Math.abs(w).toFixed(2)}`;
+  });
+
+  // Rotate knurled tension wheel rim smoothly.
+  wheelRim.setAttribute('transform', `rotate(${(k * 260).toFixed(1)} ${wheelAnchor[0]} ${wheelAnchor[1]})`);
+
+  // Deflect validation dial gauge needle.
+  const mse = valMse(k);
+  const norm = Math.max(0, Math.min(1, (mse - 0.03) / 0.14));
+  const ang = (-135 + norm * 270) * Math.PI / 180;
+  gaugeNeedle.setAttribute('x2', (gCenter[0] + Math.sin(ang) * 23).toFixed(1));
+  gaugeNeedle.setAttribute('y2', (gCenter[1] - Math.cos(ang) * 23).toFixed(1));
+
+  document.getElementById('rig-lam-out').textContent = k.toFixed(2);
+  document.getElementById('r-k').textContent = k.toFixed(2);
+  document.getElementById('r-energy').textContent = energy.toFixed(2);
+  document.getElementById('r-mse').textContent = mse.toFixed(3);
+  document.getElementById('rig-readout').textContent = `k = ${k.toFixed(2)} · val ${mse.toFixed(3)}`;
+  if (!pop.hidden && popValFn) pop.querySelector('.mark-value').textContent = popValFn();
+}
+
+const slider = document.getElementById('rig-slider');
+let cycling = false, dir = 1, raf = 0, last = 0;
+function syncSlider(v) { slider.value = v; slider.style.setProperty('--p', (v * 100).toFixed(2) + '%'); }
+function frame(ts) {
+  raf = 0;
+  const dt = last ? Math.min(1 / 30, (ts - last) / 1000) : 1 / 60;
+  last = ts;
+  let alive = false;
+  if (cycling) {
+    let n = kSpring.target + dir * dt * 0.28;
+    if (n >= 1) { n = 1; dir = -1; }
+    if (n <= 0) { n = 0; dir = 1; }
+    kSpring.setTarget(n); syncSlider(n); alive = true;
+  }
+  if (kSpring.step(dt)) alive = true;
+  renderRig(kSpring.value);
+  if (alive) raf = requestAnimationFrame(frame); else last = 0;
+}
+function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+slider.addEventListener('input', () => { cycling = false; document.getElementById('btn-tour').textContent = 'Cycle load'; const v = Number(slider.value); syncSlider(v); kSpring.setTarget(v); kick(); });
+document.getElementById('btn-tour').addEventListener('click', e => { cycling = !cycling; e.currentTarget.textContent = cycling ? 'Pause' : 'Cycle load'; if (cycling) kick(); });
+document.getElementById('btn-free').addEventListener('click', () => { cycling = false; document.getElementById('btn-tour').textContent = 'Cycle load'; syncSlider(0); kSpring.setTarget(0); kick(); });
+document.getElementById('btn-reset').addEventListener('click', () => { cycling = false; document.getElementById('btn-tour').textContent = 'Cycle load'; syncSlider(0.25); kSpring.setTarget(0.25); kick(); });
+
+const themeButton = document.getElementById('theme-toggle');
+const sys = matchMedia('(prefers-color-scheme: dark)');
+function curTheme() { return document.documentElement.dataset.theme || (sys.matches ? 'dark' : 'light'); }
+function updTheme() { const d = curTheme() === 'dark'; document.getElementById('theme-label').textContent = d ? 'Light' : 'Dark'; themeButton.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme'); }
+try { const s = localStorage.getItem('socratic-workshop-theme'); if (s === 'dark' || s === 'light') document.documentElement.dataset.theme = s; } catch {}
+themeButton.addEventListener('click', () => { const t = curTheme() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('socratic-workshop-theme', t); } catch {} updTheme(); });
+sys.addEventListener('change', updTheme);
+updTheme();
+
+const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+const eBack = t => { const c = 1.65; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+function applyRigBuild(p) {
+  const bp = Math.max(0, Math.min(1, p));
+  const b0 = seg(bp, 0, 0.28);
+  gBase.style.opacity = b0.toFixed(3);
+  gBase.setAttribute('transform', `translate(0 ${((1 - eBack(b0)) * 56).toFixed(1)})`);
+  const r0 = seg(bp, 0.26, 0.56);
+  gRails.style.opacity = r0.toFixed(3);
+  gRails.setAttribute('transform', `translate(0 ${((1 - eBack(r0)) * -48).toFixed(1)})`);
+  railUnits.forEach((u, i) => {
+    const start = 0.50 + i * 0.048;
+    const c0 = seg(bp, start, start + 0.16);
+    u.unitG.style.opacity = c0.toFixed(3);
+    u.unitG.setAttribute('transform', `translate(0 ${((1 - eBack(c0)) * -44).toFixed(1)})`);
+  });
+  const g0 = seg(bp, 0.80, 1.0);
+  gGauge.style.opacity = g0.toFixed(3);
+  gGauge.setAttribute('transform', `translate(0 ${((1 - eBack(g0)) * -52).toFixed(1)})`);
+}
+
+window.workbenchScene = {
+  setLambda(v) { cycling = false; syncSlider(v); kSpring.snap(v); renderRig(v); },
+  setBuild(p) { applyRigBuild(p); },
+  setTheme(t) { document.documentElement.dataset.theme = t; updTheme(); },
+};
+
+syncSlider(0.25);
+renderRig(0.25);
+</script>
+<script>
+/* On a phone the bar holds the actions alone; the numbers beside them stand under the figure. */
+(() => {
+  const bar = document.querySelector('.playback'), area = document.querySelector('.figure-area'), phone = matchMedia('(max-width:900px)'), rest = bar ? [...bar.children].filter(e => e.tagName !== 'BUTTON') : []; if (!bar || !area) return;
+  rest.forEach(e => { if (!e.matches('.readouts')) e.classList.add('bar-note'); }); const seat = () => (phone.matches ? area : bar).append(...rest); seat(); phone.addEventListener('change', seat);
+})();
+/* The handle of a slider never runs through the words of its cell: where it meets a name or a value it passes below them. */
+document.querySelectorAll('.pillar .control>input[type="range"]').forEach(input => {
+  const words = input.parentElement.querySelector('label'), look = () => {
+    const box = input.getBoundingClientRect(), x = box.left + box.width * parseFloat(getComputedStyle(input).getPropertyValue('--p')) / 100, walk = document.createTreeWalker(words, NodeFilter.SHOW_TEXT), r = document.createRange(); let on = false;
+    while (!on && walk.nextNode()) { if (!walk.currentNode.data.trim()) continue; r.selectNodeContents(walk.currentNode); const t = r.getBoundingClientRect(); on = t.width > 0 && x > t.left - 6 && x < t.right + 6; } input.classList.toggle('is-under', on);
+  };
+  const watch = new MutationObserver(look); watch.observe(input, { attributes: true, attributeFilter: ['style'] }); watch.observe(words, { subtree: true, childList: true, characterData: true }); new ResizeObserver(look).observe(input);
+});
+</script>
+</body>
+</html>

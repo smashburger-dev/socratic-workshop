@@ -28,7 +28,7 @@ The project owner specified learner-led explanations, requested hints, external 
 
 The hint ladder, small session handoff, completion criteria, optional prediction/application, spoiler boundaries inside HTML source, and illustrative promotional scenes are this skill's design choices. They should not be attributed to Cranmer as claims made in this segment.
 
-The owner's UI feedback on 17 October 2026 added English presentation, quieter layouts, larger type, light/dark controls, immediate visual feedback, co-located actions, and optional spatial views. Those preferences are implemented in the portable adapter and copyable shell. The Spanish example replaces the initial German example. GIF capture follows approval of the HTML.
+The owner's UI feedback on 17 October 2026 added English presentation, quieter layouts, larger type, light/dark controls, immediate visual feedback, co-located actions, and optional spatial views. Those preferences are implemented in the portable adapter and copyable shell. The Spanish example replaces the initial German example.
 
 ## Workbench
 
@@ -36,7 +36,25 @@ The bundled [portable adapter](workbench.md) credits its Argmin source and recor
 
 The owner also identified [Anatomy by wheresryan22](https://github.com/wheresryan22/anatomy) as visual inspiration. Its upstream repository and MIT license were checked on 17 October 2026. This version credits the approach without bundling Anatomy code or making it a dependency.
 
-The exploded-view mode was inspired by Jakub Krehel's [/teardown skill](https://github.com/jakubkrehel/skills/tree/main/skills/teardown) ([announcement](https://x.com/jakubkrehel/status/2114379959263502712), 25 October 2026; repository MIT-licensed, checked 28 October 2026). His skill draws exportable technical illustrations of an object's parts. This mode is an independent implementation with a different goal: a learner walks an assembly in 3D (L-curve camera, turn and tilt, part popovers with real specifications). No code from his repository is bundled.
+The exploded-view mode was inspired by Jakub Krehel's [/teardown skill](https://github.com/jakubkrehel/skills/tree/592aedc44d7d5b3e29740984252902f3e5402a1c/skills/teardown) ([announcement](https://x.com/jakubkrehel/status/2114379959263502712), 25 October 2026; repository MIT-licensed, checked 28 October 2026). He removed the skill from the main branch on 12 November 2026, so the link points to the last commit that contains it. His skill draws exportable technical illustrations of an object's parts. This mode is an independent implementation with a different goal: a learner walks an assembly in 3D (L-curve camera, turn and tilt, part popovers with real specifications). No code from his repository is bundled.
+
+## Example figures
+
+What each page simplifies is listed in [examples/README.md](../examples/README.md) and in the notes of the page. The sources behind the numbers:
+
+| Page | Source |
+| --- | --- |
+| TCP handshake | [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293) for the exchange and the old duplicate SYN (figure 8), [RFC 6298](https://www.rfc-editor.org/rfc/rfc6298) for the first timer of 1 s |
+| Watershed | The steady Dupuit solution for a water table between two rivers under even recharge |
+| Petrol engine | Valve and spark timing: [NPTEL lecture on engine cycles](https://archive.nptel.ac.in/content/storage2/courses/112104033/lecture1/1_4.htm) (intake closes 40-60° after the bottom, exhaust opens 30-50° before it, spark 15-45° before the top). Pressures: [MIT 2.61, lectures 1, 3 and 9](https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/), where the peak lies 14-17° after the top at 21 bar for a throttled engine. The peak of about 42 bar shown here is computed for 0.9 bar in the intake, not measured |
+| Pin tumbler lock | [LockWiki, Kwikset Classic](https://lockwiki.com/index.php/Kwikset_Classic) for spacing, depths of the cuts and lengths of the pins; the spacing is confirmed by [a table on Lock Picking 101](https://www.lockpicking101.com/viewtopic.php?p=208006) |
+| MacBook Pro, Studio Display XDR | Apple's published specifications. Items marked reported or typical come from elsewhere |
+| Limo door | Public reporting. The split into layers is a plausible reading |
+| Aortic valve, bicycle hub, 50 mm lens, key switch, flashlight | Typical values, no single source |
+
+## Demo media
+
+The loops in `media/` were played from the example pages with a scripted pointer on 22 December 2026. `hero.gif` is cut from the project's own film and slowed down. Its dialogue is written, not recorded from a learner. None of this is evidence of learning effectiveness.
 
 ## Packaging
 

@@ -114,7 +114,7 @@ A **check** is one answer that is correct and complete, given without a hint, a 
 
 ## Figures
 
-Build a standalone HTML figure with the bundled [Workbench adapter](references/workbench.md) when the learner asks ("show me"), and without being asked when one of these fires:
+Build a standalone HTML figure as [grammar.md](references/grammar.md) describes when the learner asks ("show me"), and without being asked when one of these fires:
 
 - the same gap survived two verbal attempts
 - the subskill is about structure, a process over time, or two or more quantities that interact, and one question on it has already missed
@@ -136,8 +136,8 @@ The open gap overrides the default: a gap about an outcome takes predict from le
 
 - A figure produces an observation. The check is the explanation that follows it in chat.
 - An unprompted figure shows the observation and leaves the rule behind it to the learner: no label, readout, note or comment states it. For a requested figure, decide first whether the learner wants a hint or a full explanation, and ask one short question when that is unclear and the figure would expose the answer. A hint figure holds only the current hint, in its source code as well.
-- Read [workbench.md](references/workbench.md) before building any figure: it holds the five jobs, the shell, the design language and delivery. Use [exploded-view.md](references/exploded-view.md) when the gap is how something is built.
-- Check figures by reading the model and looking at the file in a browser. Automated tests are forbidden for work done by this skill: no unit, snapshot or browser test suites, no coverage jobs, no benchmarks. Report only checks you performed.
+- Start in [grammar.md](references/grammar.md): it picks 2D, 2.5D or 3D from what the learner must see, names the one card to read for it, and leads from any subject to a checked file. Add [exploded-view.md](references/exploded-view.md) when the gap is how something is put together. Read [workbench.md](references/workbench.md) for a hint figure, for the predict, probe, transfer and break jobs, and for a figure beside a task panel.
+- Check figures with the bundled `make.py`, which runs `check.py`, and by looking at the one picture it writes. Beyond that, automated tests are forbidden for work done by this skill: no unit, snapshot or browser test suites, no coverage jobs, no benchmarks. Report only checks you performed.
 
 ## Completion
 
