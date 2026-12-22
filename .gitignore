@@ -4,3 +4,6 @@
 !.env.example
 learning/
 recordings/raw/
+__pycache__/
+*.check.png
+*.strip.png
